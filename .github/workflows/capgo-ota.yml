@@ -1,0 +1,52 @@
+name: Free GitHub OTA Release
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'version.json'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-publish-ota:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Build web bundle
+        run: npm run build
+
+      - name: Zip dist folder
+        run: cd dist && zip -r ../bundle.zip .
+
+      - name: Create GitHub Release with bundle.zip
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ota-${{ github.run_number }}
+          files: bundle.zip
+
+      - name: Update version.json
+        run: |
+          cat <<EOF > version.json
+          {
+            "version": "1.0.${{ github.run_number }}",
+            "url": "https://github.com/${{ github.repository }}/releases/download/ota-${{ github.run_number }}/bundle.zip"
+          }
+          EOF
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add version.json
+          git commit -m "chore: update OTA version.json to 1.0.${{ github.run_number }}"
+          git push

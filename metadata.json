@@ -1,0 +1,10 @@
+{
+  "name": "main blind sync",
+  "description": "A hyper-local, neo-brutalist social discovery app for intentional community meetups and secure, limited-message neighborhood connections.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

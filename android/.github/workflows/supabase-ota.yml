@@ -1,0 +1,40 @@
+﻿name: Free Supabase OTA Auto-Deploy
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy-ota:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --legacy-peer-deps
+      - run: npm run build
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          VITE_MAPBOX_ACCESS_TOKEN: ${{ secrets.VITE_MAPBOX_ACCESS_TOKEN }}
+          VITE_MAPBOX_API_KEY: ${{ secrets.VITE_MAPBOX_API_KEY }}
+      - run: cd dist && zip -r ../bundle.zip . && cd ..
+      - name: Upload to Supabase OTA
+        env:
+          SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          VERSION="1.0.${{ github.run_number }}"
+          FILE_NAME="bundle-${VERSION}.zip"
+          curl -X POST "${SUPABASE_URL}/storage/v1/object/ota-bundles/${FILE_NAME}" \
+            -H "Authorization: Bearer ${SUPABASE_SERVICE_KEY}" \
+            -H "Content-Type: application/zip" \
+            --data-binary @bundle.zip
+          PUBLIC_URL="${SUPABASE_URL}/storage/v1/object/public/ota-bundles/${FILE_NAME}"
+          curl -X PATCH "${SUPABASE_URL}/rest/v1/app_updates?id=eq.1" \
+            -H "Authorization: Bearer ${SUPABASE_SERVICE_KEY}" \
+            -H "apikey: ${SUPABASE_SERVICE_KEY}" \
+            -H "Content-Type: application/json" \
+            -d "{\"version\": \"${VERSION}\", \"zip_url\": \"${PUBLIC_URL}\"}"

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">BlindSync</string>
+    <string name="title_activity_main">BlindSync</string>
+    <string name="package_name">com.blindsync.app</string>
+    <string name="custom_url_scheme">com.blindsync.app</string>
+</resources>

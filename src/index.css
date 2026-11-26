@@ -1,0 +1,215 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *, .dark-theme, .dark-theme *));
+
+@layer base {
+  :root {
+    --electric-blue: #0052FF;
+    --cobalt-blue: #0052FF;
+    --cream-card: #FFF9E6;
+    --hot-orange: #FF5500;
+    --pink-accent: #FF4081;
+    --amber-pill: #FFB800;
+    --font-marker: 'Permanent Marker', cursive;
+    --font-condensed: 'Barlow Condensed', sans-serif;
+    --font-display: 'Bricolage Grotesque', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #0052FF;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #0052FF;
+    color: #000000;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button:not(:disabled) {
+    transition: transform 110ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 110ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 110ms ease;
+  }
+
+  button:active:not(:disabled) {
+    transform: translate(1.5px, 1.5px);
+  }
+
+  .font-marker {
+    font-family: var(--font-marker);
+    letter-spacing: 0.02em;
+  }
+
+  .font-condensed {
+    font-family: var(--font-condensed);
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Hide scrollbars cleanly across horizontal pill rows and modal sheets */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Pure Solid Electric Blue (#0052FF) Background — Zero Dots or Grid Lines */
+.cobalt-doodle-bg {
+  background-color: #0052FF;
+}
+
+/* Precision Neo-Brutalist Surface & Control System */
+.neo-card {
+  background-color: #FFF9E6;
+  border: 2.5px solid #000000;
+  box-shadow: 4px 4px 0px #000000;
+}
+
+.neo-card-white {
+  background-color: #FFFFFF;
+  border: 2.5px solid #000000;
+  box-shadow: 4px 4px 0px #000000;
+}
+
+.neo-input {
+  background-color: #FFFFFF;
+  border: 2.5px solid #000000;
+  box-shadow: 3px 3px 0px #000000;
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.neo-input:focus-within,
+.neo-input:focus {
+  outline: none;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #000000;
+}
+
+.neo-btn-orange {
+  background-color: #FF5500;
+  color: #000000;
+  border: 2.5px solid #000000;
+  box-shadow: 4px 4px 0px #000000;
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 120ms ease;
+}
+
+.neo-btn-orange:hover:not(:disabled) {
+  background-color: #FF6214;
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px #000000;
+}
+
+.neo-btn-orange:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #000000;
+}
+
+.neo-btn-double-orange {
+  position: relative;
+  background-color: #FF5500;
+  color: #000000;
+  border: 2.5px solid #000000;
+  box-shadow: 4px 4px 0px #FF5500, 4px 4px 0px 2.5px #000000;
+  transition: transform 120ms ease;
+}
+
+.neo-btn-double-orange:active:not(:disabled) {
+  transform: translate(2px, 2px);
+}
+
+.neo-btn-pill {
+  border: 2px solid #000000;
+  box-shadow: 2px 2px 0px #000000;
+  transition: transform 100ms ease, box-shadow 100ms ease;
+}
+
+.neo-btn-pill:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px #000000;
+}
+
+/* Logo Splash Screen Pure Fade-In & Fade-Out Animation */
+@keyframes splashFadeInOut {
+  0% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  75% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+}
+
+.splash-fade-in-out {
+  animation: splashFadeInOut 2s ease-in-out forwards;
+}
+
+/* ========================================================================== */
+/* NEO-BRUTALIST DARK MODE THEME (Toggled in Settings -> ProfileView)         */
+/* ========================================================================== */
+html.dark-theme,
+html.dark-theme body,
+html.dark-theme .cobalt-doodle-bg {
+  background-color: #0B0F19;
+  color: #F8FAFC;
+}
+
+html.dark-theme .sticky {
+  background-color: rgba(11, 15, 25, 0.95);
+}
+
+html.dark-theme .neo-card {
+  background-color: #1E293B;
+  color: #F8FAFC;
+  border-color: #000000;
+  box-shadow: 4px 4px 0px #000000;
+}
+
+html.dark-theme .neo-card > h1,
+html.dark-theme .neo-card > h2,
+html.dark-theme .neo-card > h3,
+html.dark-theme .neo-card > p,
+html.dark-theme .neo-card > div > h2,
+html.dark-theme .neo-card > div > h3,
+html.dark-theme .neo-card > div > p {
+  color: #F8FAFC;
+}
+
+
+
+
